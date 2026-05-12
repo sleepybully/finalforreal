@@ -1,0 +1,37 @@
+import webbrowser
+import sys
+import time
+
+url_list = [
+  "https://mcckc.edu/canvas/index.aspx",
+  "https://www.google.com/search?q=weather",
+  "https://google.com",
+  "https://calendar.google.com/calendar/u/0/r"
+]
+
+def launch_tabs(url_list):
+  print(f"Starting your day! Launching {len(url_list)} tabs.")
+  time.sleep(2)
+  try:
+    browser = webbrowser.get()
+  except:
+    browser = webbrowser
+  
+  for url in url_list:
+    try:
+      print(f"Opening: {url}...")
+      browser.open_new_tab(url)
+      time.sleep(2)
+    except Exception as e:
+      print(f"Error launching {url}: {e}")
+
+
+if __name__ == "__main__":
+  user_input = input("Ready to start your day? [y/n] ").lower()
+
+  if user_input == 'y':
+    launch_tabs(url_list)
+    print("Done! Welcome online and have a great day.")
+  else:
+    print("Launch cancelled. See you later!")
+    sys.exit()
